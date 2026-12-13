@@ -1,0 +1,4 @@
+pillow
+pytesseract
+opencv-python
+# The tesseract binary is separate: brew install tesseract

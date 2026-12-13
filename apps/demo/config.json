@@ -1,0 +1,97 @@
+{
+  "interval": 0.25,
+  "match": 0.9,
+  "jitter": 12,
+  "screen": [
+    1080,
+    2400
+  ],
+  "app": "com.android.settings",
+  "_comment": "Demo config for a stock Android app (Settings). The images in images/ are synthetic placeholders: crop real button pictures from your own screenshots before relying on them. Paths are relative to this folder.",
+  "modes": {
+    "buttons": {
+      "defaultTapX": 540,
+      "defaultTapY": 300,
+      "maxY": 2100,
+      "steps": [
+        {
+          "name": "search",
+          "type": "tap",
+          "stepIdentifier": "images/search_icon.png",
+          "searchBox": [
+            40,
+            120,
+            1040,
+            520
+          ]
+        },
+        {
+          "name": "clear",
+          "type": "tap",
+          "stepIdentifier": "images/clear_icon.png",
+          "tapX": 990,
+          "tapY": 300,
+          "searchBox": [
+            800,
+            120,
+            1060,
+            520
+          ]
+        }
+      ],
+      "idle": {
+        "gap": {
+          "min": 0.4,
+          "max": 1.2
+        },
+        "repeat": {
+          "min": 1,
+          "max": 2
+        },
+        "condition": [
+          "notOnScreen",
+          "images/search_icon.png"
+        ]
+      }
+    },
+    "zone_example": {
+      "_comment": "A zone (timing) minigame step, kept as an example and not meant to run as is: it looks for a bar in bbox, sees it is active by colour or images, finds the zone colour and the moving target colour, and taps when the target is about to be inside the zone. Colours can be HSV [h, s, v] triplets or #RRGGBB.",
+      "defaultTapX": 540,
+      "defaultTapY": 2000,
+      "steps": [
+        {
+          "name": "zone_minigame",
+          "type": "zone",
+          "bbox": [
+            200,
+            1700,
+            880,
+            1760
+          ],
+          "active": [
+            27,
+            201,
+            254
+          ],
+          "zone": [
+            27,
+            201,
+            254
+          ],
+          "targetColor": [
+            4,
+            210,
+            215
+          ],
+          "score": 0.65,
+          "timing": 0.03,
+          "aim": "center",
+          "pressDuration": {
+            "min": 0.025,
+            "max": 0.04
+          }
+        }
+      ]
+    }
+  }
+}

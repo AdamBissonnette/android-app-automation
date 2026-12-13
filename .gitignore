@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Captured screens, recordings and logs of an app
+**/output/
+
+# macOS
+.DS_Store
+
+# Game material stays local
+apps/critter/
+
+# Daemon build output and update secrets
+daemon/build/
+daemon/.update-token
+*token*
+!daemon/tools/
+daemon/.local.env
